@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #f7f3e3;
+  --bg-card: #f4efdc;
+  --bg-well: #ebe3c8;
+  --bg-input: #e5ddc1;
+  --border-card: #d6cea9;
+  --shadow-lip: #d5cda7;
+  --text-primary: #1b3118;
+  --text-muted: #5c6852;
+  --accent-sage: #87b36d;
+  --accent-sage-dark: #699152;
+  --accent-forest: #1c3518;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --bg-canvas: #121712;
+  --bg-card: #1a211a;
+  --bg-well: #222b22;
+  --bg-input: #293429;
+  --border-card: #334033;
+  --shadow-lip: #0c100c;
+  --text-primary: #edf2e6;
+  --text-muted: #9aa893;
+  --accent-sage: #6f9c56;
+  --accent-sage-dark: #4f733b;
+  --accent-forest: #a7d48c;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Signature tactile bottom-bevel card */
+.tactile-card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-card);
+  border-radius: 1.35rem;
+  box-shadow: 0 5px 0 var(--shadow-lip), 0 10px 20px -10px rgba(27, 49, 24, 0.12);
+}
+
+/* Hero sage-green nutrition verdict banner */
+.tactile-verdict {
+  background-color: var(--accent-sage);
+  border: 1.5px solid var(--accent-sage-dark);
+  border-radius: 1.35rem;
+  box-shadow: 0 5px 0 var(--accent-sage-dark), 0 12px 24px -10px rgba(27, 49, 24, 0.2);
+}
+
+/* Diagonal hatched capsule track for % Daily Value */
+.hatched-capsule {
+  background-color: var(--bg-well);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 5px,
+    rgba(27, 49, 24, 0.06) 5px,
+    rgba(27, 49, 24, 0.06) 10px
+  );
 }
