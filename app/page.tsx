@@ -209,7 +209,8 @@ export default function NutriScanPage() {
   const [isScanning, setIsScanning] = useState(false);
   const [scanError, setScanError] = useState<string | null>(null);
 
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
+  const galleryInputRef = useRef<HTMLInputElement>(null);
   const historyRef = useRef<HTMLDivElement>(null);
 
   const history = useSyncExternalStore(
@@ -463,8 +464,9 @@ export default function NutriScanPage() {
               <h2 className="text-base font-bold">Label Capture</h2>
             </div>
 
+            {/* Direct Camera Input */}
             <input
-              ref={fileInputRef}
+              ref={cameraInputRef}
               type="file"
               accept="image/*"
               capture="environment"
@@ -472,16 +474,34 @@ export default function NutriScanPage() {
               className="hidden"
             />
 
-            <button
-              onClick={() => fileInputRef.current?.click()}
-              disabled={isScanning}
-              className="mb-3 flex w-full items-center justify-center gap-2 rounded-full bg-(--accent-sage) px-4 py-3 text-sm font-bold text-[#162b13] shadow-[0_3px_0_var(--accent-sage-dark)] transition hover:brightness-105 active:translate-y-0.5 disabled:opacity-60"
-            >
-              <span>⛶</span>
-              <span>
-                {isScanning ? "Analyzing with Gemini..." : "Scan or Upload Label"}
-              </span>
-            </button>
+            {/* Gallery / File Picker Input */}
+            <input
+              ref={galleryInputRef}
+              type="file"
+              accept="image/*"
+              onChange={handleFileUpload}
+              className="hidden"
+            />
+
+            <div className="mb-3 grid grid-cols-2 gap-2">
+              <button
+                onClick={() => cameraInputRef.current?.click()}
+                disabled={isScanning}
+                className="flex items-center justify-center gap-1.5 rounded-full bg-(--accent-sage) px-3 py-3 text-xs font-bold text-[#162b13] shadow-[0_3px_0_var(--accent-sage-dark)] transition hover:brightness-105 active:translate-y-0.5 disabled:opacity-60"
+              >
+                <span>📷</span>
+                <span>{isScanning ? "Scanning..." : "Take Photo"}</span>
+              </button>
+
+              <button
+                onClick={() => galleryInputRef.current?.click()}
+                disabled={isScanning}
+                className="flex items-center justify-center gap-1.5 rounded-full border border-(--border-card) bg-(--bg-well) px-3 py-3 text-xs font-bold text-(--text-primary) shadow-[0_3px_0_var(--shadow-lip)] transition hover:brightness-95 active:translate-y-0.5 disabled:opacity-60"
+              >
+                <span>🖼️</span>
+                <span>From Gallery</span>
+              </button>
+            </div>
 
             {scanError && (
               <div className="mb-3 rounded-xl border border-[#d48b7a] bg-[#f9e7e3] px-3 py-2 text-xs font-medium text-[#8f2d19]">
